@@ -1,2 +1,83 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CODEVERSE</title></head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODEZ — Jogue. Codifique. Evolua.</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="logo" href="#/">CODE<i>Z</i></a>
+  <a class="lk" href="#/academia">Academia</a>
+  <span id="chip" class="chip" title="Seu progresso (salvo neste navegador)"></span>
+  <button id="tema" class="icone" aria-label="Alternar tema claro/escuro">◐</button>
+</nav></header>
+
+<main class="wrap">
+  <!-- TELA 1: INÍCIO -->
+  <section id="v-home">
+    <div class="hero">
+      <div>
+        <h1>Programar não se decora. Se aprende fazendo.</h1>
+        <p class="sub">Entre no jogo, resolva desafios reais e transforme suas ideias em código.</p>
+        <div class="row">
+          <a class="btn" href="#/academia">Começar gratuitamente</a>
+          <a class="btn alt" href="#/academia">Explorar linguagens</a>
+        </div>
+        <p class="slogan">Jogue. Codifique. Evolua.</p>
+      </div>
+      <!-- demonstração: o código é digitado e o botão muda -->
+      <div class="win">
+        <div class="bar">estilo.css</div>
+        <pre id="demo" class="demo"></pre>
+        <div class="saida"><button id="demoBtn" type="button">Meu botão</button></div>
+      </div>
+    </div>
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li><b>Receba a missão</b><span>Um objetivo curto e claro.</span></li>
+      <li><b>Escreva o código</b><span>Direto no navegador, com prévia ao vivo.</span></li>
+      <li><b>Verifique</b><span>Correção automática com explicação.</span></li>
+      <li><b>Evolua</b><span>Ganhe XP e libere a próxima missão.</span></li>
+    </ol>
+  </section>
+
+  <!-- TELA 2: ACADEMIA (montada pelo app.js) -->
+  <section id="v-academia" hidden></section>
+
+  <!-- TELA 3: MISSÃO -->
+  <section id="v-missao" hidden>
+    <a class="voltar" href="#/academia">← Voltar à Academia</a>
+    <h2 id="m-titulo"></h2>
+    <p id="m-obj" class="obj"></p>
+    <p id="m-conceito" class="sub"></p>
+    <div class="play">
+      <div class="win">
+        <div class="tabs" role="tablist">
+          <button data-aba="html" class="on">HTML</button>
+          <button data-aba="css">CSS</button>
+          <button data-aba="js">JS</button>
+        </div>
+        <textarea id="ed" spellcheck="false" aria-label="Editor de código"></textarea>
+      </div>
+      <div class="win"><div class="bar">resultado</div>
+        <iframe id="pv" sandbox="allow-scripts" title="Prévia"></iframe>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="ver">Verificar resposta</button>
+      <button class="btn alt" id="rst">Reiniciar</button>
+      <button class="btn alt" id="dica">Dica</button>
+    </div>
+    <p id="dicaTxt" class="sub" hidden></p>
+    <p id="msg" role="status"></p>
+    <div id="expl" class="expl" hidden></div>
+  </section>
+</main>
+<footer class="wrap">CODEVERSE · seu progresso fica salvo neste navegador.</footer>
+
+<script src="missoes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
